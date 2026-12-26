@@ -27,7 +27,7 @@ for(const device of cases){
    const gridBefore=await page.locator('#quick-grid .lf-font-item').count();
    if(h1.length!==1||!h1[0].includes('Letras Diferentes'))throw Error('Incorrect H1');
    if(!title.includes('Letras Diferentes'))throw Error('Incorrect page title');
-   if(canonical!=='https://letrasdiferentess.github.io/')throw Error('Incorrect canonical');
+   if(canonical!=='https://letrasdiferentes.co/')throw Error('Incorrect canonical');
    if(await page.locator('.seo-top-links').count())throw Error('Redundant SEO top navigation is back');
    if(!await page.locator('#view-quick').evaluate(el=>el.classList.contains('active')))throw Error('Generator not initially active');
    await page.locator('#quick-input').fill('Teste Brasil 2026');

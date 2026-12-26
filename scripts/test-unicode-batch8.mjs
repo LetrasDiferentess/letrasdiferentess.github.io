@@ -12,7 +12,7 @@ const slugs=["unicode-word-boundary-rules","unicode-sentence-boundary-rules",
 
 test("Batch 8 publishes exactly locked positions 36–40 without altering 96 URLs",()=>{
   assert.equal(articles.length,96);
-  assert.equal(registry.canonicalUrlsSha256,"59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec");
+  assert.equal(registry.canonicalUrlsSha256,"314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf");
   assert.deepEqual(articles.slice(35,40).map(x=>x.slug),slugs);
   assert.ok(articles.slice(0,40).every(x=>x.status==="PUBLISHED"));
   assert.ok(articles.slice(40).every(x=>["PUBLISHED","PLANNED"].includes(x.status)));
@@ -23,7 +23,7 @@ test("Five deep HTML references have clean canonical, TOC, source attribution, h
   const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
   for (const slug of slugs) {
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
-    const canonical="https://letrasdiferentess.github.io/us/"+slug+"/";
+    const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
     assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+": robots");
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+": canonical");

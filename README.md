@@ -1,15 +1,15 @@
 # Letras Diferentes — Ferramenta grátis em português do Brasil
 
-**Website oficial do projeto:** https://letrasdiferentess.github.io/  
+**Website oficial do projeto:** https://letrasdiferentes.co/  
 **Idioma principal:** Português do Brasil (`pt-BR`)
 
 Gerador gratuito de letras diferentes, fontes de letras bonitas e símbolos Unicode para copiar e colar. Inclui editor de letra de mão, bio do Instagram e nomes para jogos.
 
 ## Páginas
 
-- [Gerador principal](https://letrasdiferentess.github.io/)
-- [Sobre o projeto](https://letrasdiferentess.github.io/sobre/)
-- [Política de Privacidade](https://letrasdiferentess.github.io/privacidade/)
+- [Gerador principal](https://letrasdiferentes.co/)
+- [Sobre o projeto](https://letrasdiferentes.co/sobre/)
+- [Política de Privacidade](https://letrasdiferentes.co/privacidade/)
 
 ## Infraestrutura e publicação
 

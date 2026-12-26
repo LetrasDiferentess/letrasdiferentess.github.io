@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=relative=>fs.readFileSync(path.join(root,relative),"utf8");
 const manifest=JSON.parse(read("data/unicode-library-96.lock.json"));
 const rows=manifest.categories.flatMap(category=>category.articles);
-const lockedDigest="59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec";
+const lockedDigest="314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf";
 const slugs=[
  "emoji-names-assistive-technology","bidirectional-text-accessibility",
  "visual-vs-accessible-text-meaning","javascript-strings-code-points",
@@ -24,7 +24,7 @@ test("Final Batch 14 completes precisely all 96 locked canonical URLs",()=>{
  assert.deepEqual(rows.slice(85,96).map(r=>r.slug),slugs);
  assert.ok(rows.every(r=>r.status==="PUBLISHED"));
  assert.equal(rows.filter(r=>r.status==="PLANNED").length,0);
- assert.ok(rows.every(r=>r.url==="https://letrasdiferentess.github.io/us/"+r.slug+"/"));
+ assert.ok(rows.every(r=>r.url==="https://letrasdiferentes.co/us/"+r.slug+"/"));
  assert.equal(manifest.canonicalUrlsSha256,lockedDigest);
  assert.equal(crypto.createHash("sha256").update(rows.map(r=>r.url).join("\n")+"\n").digest("hex"),lockedDigest);
  assert.equal(manifest.categories[10].articles.filter(x=>x.status==="PUBLISHED").length,5);

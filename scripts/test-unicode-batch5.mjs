@@ -20,14 +20,14 @@ test("batch 5 follows the locked registry and publishes 25 of 96", () => {
   assert.deepEqual(entries.slice(20,25).map(x => x.slug),expected);
   assert.ok(entries.slice(0,25).every(x => x.status === "PUBLISHED"));
   assert.ok(entries.slice(25).every(x => ["PUBLISHED", "PLANNED"].includes(x.status)));
-  assert.equal(manifest.canonicalUrlsSha256,"59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec");
+  assert.equal(manifest.canonicalUrlsSha256,"314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf");
 });
 test("all five substantial pages expose canonical, TechArticle, TOC and correct silo hub links", () => {
   const hub = fs.readFileSync(path.join(root, "us/library/index.html"), "utf8");
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   for (const slug of expected) {
     const html = fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
-    const canonical="https://letrasdiferentess.github.io/us/"+slug+"/";
+    const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+" canonical");
     assert.ok(html.includes('"@type":"TechArticle"'),slug+" structured data");

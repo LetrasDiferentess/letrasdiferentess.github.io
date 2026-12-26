@@ -12,7 +12,7 @@ const slugs=["deleting-grapheme-clusters","string-length-bytes-units-codepoints-
 
 test("Batch 9 preserves 96 canonical URLs and publishes locked positions 41–45",()=>{
   assert.equal(rows.length,96);
-  assert.equal(manifest.canonicalUrlsSha256,"59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec");
+  assert.equal(manifest.canonicalUrlsSha256,"314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf");
   assert.deepEqual(rows.slice(40,45).map(x=>x.slug),slugs);
   assert.ok(rows.slice(0,45).every(x=>x.status==="PUBLISHED"));
   assert.ok(rows.slice(45).every(x=>["PUBLISHED","PLANNED"].includes(x.status)));
@@ -24,7 +24,7 @@ test("Five deep reference articles have semantic HTML, index signals, sources an
   const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
   for(const slug of slugs){
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
-    const canonical="https://letrasdiferentess.github.io/us/"+slug+"/";
+    const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
     assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+" robots");
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+" canonical");

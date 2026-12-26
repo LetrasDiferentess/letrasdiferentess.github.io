@@ -19,7 +19,7 @@ test("Batch 6 publishes exactly locked positions 26–30",()=>{
 test("Every new article has semantic metadata, public canonical and correct virtual-silo link",()=>{
   const hub=fs.readFileSync(path.join(root,"us/library/index.html"),"utf8");
   const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
-  const canonicalBase="https://letrasdiferentess.github.io/us/";
+  const canonicalBase="https://letrasdiferentes.co/us/";
   for(const slug of slugs){
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
     const canonical=canonicalBase+slug+"/";

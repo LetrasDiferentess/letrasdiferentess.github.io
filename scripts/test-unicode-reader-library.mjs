@@ -34,7 +34,7 @@ test('Reader-first hub keeps the exact 96 locked articles and 12 live topic sect
 });
 
 test('Library header is navigable, accessible, and locale list has no fabricated URLs', () => {
-  assert.ok(hub.includes('<link rel="canonical" href="https://letrasdiferentess.github.io/us/library/">'));
+  assert.ok(hub.includes('<link rel="canonical" href="https://letrasdiferentes.co/us/library/">'));
   assert.ok(hub.includes('<a class="skip-link" href="#browse">'));
   assert.ok(hub.includes('aria-label="Library navigation"'));
   assert.ok(hub.includes('href="#areas"'));

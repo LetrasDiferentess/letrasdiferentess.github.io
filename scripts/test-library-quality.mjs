@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
 const {inspectText}=require('../us/library/inspector.js');
 const root=process.cwd();
-const origin='https://letrasdiferentess.github.io';
+const origin='https://letrasdiferentes.co';
 const registry=JSON.parse(fs.readFileSync('data/unicode-library-96.lock.json','utf8'));
 const articles=registry.categories.flatMap(c=>c.articles);
 const paths=['/','/us/','/mx/','/us/library/','/sobre/','/privacidade/',...articles.map(a=>new URL(a.url).pathname)];

@@ -21,7 +21,7 @@ test("Batch 10 publishes exactly locked positions 46-55 and does not change 96 U
  assert.ok(rows.slice(0,55).every(x=>x.status==="PUBLISHED"));
  assert.ok(rows.slice(55).every(x=>["PUBLISHED","PLANNED"].includes(x.status)));
  const digest=crypto.createHash("sha256").update(rows.map(x=>x.url).join("\n")+"\n").digest("hex");
- assert.equal(digest,"59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec");
+ assert.equal(digest,"314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf");
  assert.equal(manifest.canonicalUrlsSha256,digest);
  assert.equal(manifest.categories[5].articles.filter(x=>x.status==="PUBLISHED").length,10);
  assert.ok(manifest.categories[6].articles.slice(0,3).every(x=>x.status==="PUBLISHED"));
@@ -31,7 +31,7 @@ test("Batch 10 articles are long-form technical references with unique metadata 
  const titles=new Set();
  for (const slug of slugs){
   const h=load("us/"+slug+"/index.html");
-  const canonical="https://letrasdiferentess.github.io/us/"+slug+"/";
+  const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
   assert.ok(h.includes('<meta name="robots" content="index,follow">'),slug+": index");
   assert.ok(h.includes('<link rel="canonical" href="'+canonical+'">'),slug+": self canonical");

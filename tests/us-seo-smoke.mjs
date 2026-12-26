@@ -23,7 +23,7 @@ for(const t of tests){
   const canonical=await page.locator('link[rel="canonical"]').getAttribute('href');
   const language=await page.locator('html').getAttribute('lang');
   if(!/Fancy Text Generator/.test(title)||headings.length!==1||!/Fancy Text Generator/.test(headings[0]))throw Error('Title/H1 not English Fancy Text');
-  if(canonical!=='https://letrasdiferentess.github.io/us/'||language!=='en-US')throw Error('Canonical/HTML locale mismatch');
+  if(canonical!=='https://letrasdiferentes.co/us/'||language!=='en-US')throw Error('Canonical/HTML locale mismatch');
   if(await page.locator('.language-us-link,.seo-top-links,a[href="#fancy-text-guide"]').count())throw Error('Content navigation above tool returned');
   if(!await page.locator('#view-quick').evaluate(e=>e.classList.contains('active')))throw Error('Generator not initially visible');
   const firstTab=await page.locator('.lf-tab.lf-active').first().getAttribute('data-tab');

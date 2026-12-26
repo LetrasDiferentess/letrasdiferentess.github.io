@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const registry=JSON.parse(read("data/unicode-library-96.lock.json"));
 const rows=registry.categories.flatMap(c=>c.articles);
-const lock="59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec";
+const lock="314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf";
 const slugs=[
  "dead-keys-combining-character-input","transliteration-vs-script-conversion",
  "mixed-script-text-processing","unicode-line-breaking-scripts",
@@ -35,7 +35,7 @@ test("All ten articles include technical structure, standards, new hub links and
  const titles=new Set();
  for(const slug of slugs){
   const html=read("us/"+slug+"/index.html");
-  const canonical="https://letrasdiferentess.github.io/us/"+slug+"/";
+  const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
   assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+": indexability");
   assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+": self-canonical");

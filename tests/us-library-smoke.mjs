@@ -19,7 +19,7 @@ for(const size of sizes){
   assert.equal(response?.status(),200);
   assert.equal(await page.locator('html').getAttribute('lang'),'en-US');
   assert.equal(await page.locator('h1').count(),1);
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://letrasdiferentess.github.io/us/library/');
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://letrasdiferentes.co/us/library/');
   const cards=page.locator('#topic-grid > section.topic');
   assert.equal(await cards.count(),12);
   assert.equal(await page.locator('#topic-nav > a').count(),12);
