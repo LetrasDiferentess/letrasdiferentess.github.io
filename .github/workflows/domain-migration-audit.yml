@@ -18,6 +18,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Diagnose public DNS and resolver consistency
+        run: |
+          for provider in 'https://dns.google/resolve' 'https://cloudflare-dns.com/dns-query'; do
+            for query in 'letrasdiferentes.co A' 'letrasdiferentes.co AAAA' 'letrasdiferentes.co NS' 'letrasdiferentes.co SOA' 'letrasdiferentes.co DS' 'www.letrasdiferentes.co CNAME' 'letrasdiferentess.github.io A'; do
+              read -r hostname rr <<< "$query"
+              echo "::group::$provider $hostname $rr"
+              curl --silent --show-error --max-time 10 -H 'accept: application/dns-json' "$provider?name=$hostname&type=$rr" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ("Status","AD","CD","Answer","Authority","Comment")},ensure_ascii=False))' || true
+              echo "::endgroup::"
+            done
+          done
+          if command -v dig >/dev/null; then
+            for ns in ns1.inet.vn ns2.inet.vn; do
+              echo "::group::Authoritative query @$ns"
+              dig @"$ns" letrasdiferentes.co A +norecurse +time=3 +tries=1 +noall +comments +answer +authority || true
+              dig @"$ns" letrasdiferentes.co SOA +norecurse +time=3 +tries=1 +noall +comments +answer +authority || true
+              echo "::endgroup::"
+            done
+          fi
+          for url in 'https://letrasdiferentess.github.io/' 'https://letrasdiferentes.co/' 'http://letrasdiferentes.co/' 'https://www.letrasdiferentes.co/' 'https://letrasdiferentes.co/robots.txt'; do
+            echo "::group::HTTP $url"
+            curl --silent --show-error --max-time 15 -D - -o /dev/null -w 'http_code=%{http_code} remote_ip=%{remote_ip} dns=%{time_namelookup} total=%{time_total}\n' "$url" || true
+            echo "::endgroup::"
+          done
       - name: Wait for DNS, TLS and Pages cutover
         run: |
           for attempt in $(seq 1 40); do
