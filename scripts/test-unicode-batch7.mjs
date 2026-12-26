@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,14 +29,14 @@ test("Five reference pages: substantial, semantic, canonical, sourced, indexed, 
     const url="https://letrasdiferentes.co/us/"+slug+"/";
 
     assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),slug+" canonical");
-    assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+" robots");
+    assert.ok(html.includes(researchRobotsMeta),slug+" robots");
     assert.ok(html.includes('"@type":"TechArticle"'),slug+" structured data");
     assert.ok(html.includes('href="/us/library/article.css"'),slug+" shared CSS");
 
     assert.ok(html.includes('class="toc"'),slug+" table of contents");
     assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+" official sources");
     assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+" correct hub link");
-    assert.ok(sitemap.includes("<loc>"+url+"</loc>"),slug+" sitemap");
+    assert.equal(sitemap.includes("<loc>"+url+"</loc>"), researchIndexable, slug+" sitemap");
   }
   const num=entries.filter(x=>x.status==="PUBLISHED").length;
   assert.ok(hub.includes('id="topic-grid"') && (hub.match(/class="topic-heading"/g)||[]).length===12);

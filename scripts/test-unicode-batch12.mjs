@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -37,7 +38,7 @@ test("All ten articles include technical structure, standards, new hub links and
   const html=read("us/"+slug+"/index.html");
   const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
-  assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+": indexability");
+  assert.ok(html.includes(researchRobotsMeta),slug+": indexability");
   assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+": self-canonical");
   assert.ok(html.includes('"@type":"TechArticle"'),slug+": structured metadata");
   assert.ok(html.includes('href="/us/library/article.css"'),slug+": shared stylesheet");
@@ -46,7 +47,7 @@ test("All ten articles include technical structure, standards, new hub links and
   assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+": sources");
   assert.ok(html.includes("<pre><code>")&&html.includes("<table>"),slug+": executable examples and matrices");
   assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+": virtual silo link");
-  assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+": sitemap canonical");
+  assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, slug+": sitemap canonical");
   assert.ok(!html.includes("?utm_source")&&!html.includes("?ref=chatgpt"),slug+": no tracking");
   const title=html.match(/<h1>([^<]+)<\/h1>/)?.[1];
   assert.ok(title&&!titles.has(title),slug+": distinct H1");

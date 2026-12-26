@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta, corePaths } from './research-index-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,16 +10,21 @@ const root=process.cwd();
 const origin='https://letrasdiferentes.co';
 const registry=JSON.parse(fs.readFileSync('data/unicode-library-96.lock.json','utf8'));
 const articles=registry.categories.flatMap(c=>c.articles);
-const paths=['/','/us/','/mx/','/us/library/','/sobre/','/privacidade/',...articles.map(a=>new URL(a.url).pathname)];
+const articlePaths=articles.map(a=>new URL(a.url).pathname);
+const paths=[...corePaths,...articlePaths];
+const indexablePaths=researchIndexable ? paths : corePaths;
 const pages=new Map(paths.map(p=>[p,fs.readFileSync(path.join(root,p,'index.html'),'utf8')]));
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
 const attr=(tag,name)=>tag.match(new RegExp('\\s'+name+'="([^"]*)"','i'))?.[1];
 const ids=html=>new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 const readable=html=>html.replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-test('Every intended URL has a unique title, description, H1, self canonical and sitemap entry',()=>{
+test('Every intended URL has a unique title, description, H1, self canonical and policy-aligned crawl signals',()=>{
  const seenTitles=new Set(),seenDesc=new Set();
  const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(locs.length,paths.length);assert.deepEqual(new Set(locs),new Set(paths.map(p=>origin+p)));
+ assert.equal(locs.length,indexablePaths.length);assert.deepEqual(new Set(locs),new Set(indexablePaths.map(p=>origin+p)));
+ assert.equal(paths.length,102);
+ assert.equal(articlePaths.length,96);
+ assert.equal(fs.readFileSync('robots.txt','utf8'), 'User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n', 'All pages must remain crawlable');
  for(const [p,h] of pages){
   const title=h.match(/<title>([^<]+)<\/title>/)?.[1],desc=h.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title&&desc,p+' title and description');
@@ -26,7 +32,10 @@ test('Every intended URL has a unique title, description, H1, self canonical and
   assert.ok(!seenDesc.has(desc),p+' unique description');seenDesc.add(desc);
   assert.equal((h.match(/<h1\b/g)||[]).length,1,p+' H1');
   assert.ok(h.includes('<link rel="canonical" href="'+origin+p+'">'),p+' canonical');
-  assert.ok(!/<meta name="robots"[^>]*noindex/i.test(h),p+' no noindex');
+  const robots=h.match(/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*>/gi) ?? [];
+  assert.equal(robots.length,1,p+' single robots directive');
+  if (articlePaths.includes(p)) assert.equal(robots[0],researchRobotsMeta,p+' article robots policy');
+  else assert.ok(!/\b(?:noindex|nofollow)\b/i.test(robots[0]) && /\bindex\b/i.test(robots[0]),p+' indexable core page');
   for(const script of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(script[1]),p+' well-formed JSON-LD');
  }
 });

@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -31,7 +32,7 @@ test("Every new article has semantic metadata, public canonical and correct virt
 
     assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+": outbound references");
     assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+": published silo link");
-    assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+": sitemap");
+    assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, slug+": sitemap");
   }
   assert.ok(hub.includes('id="topic-grid"') && (hub.match(/class="topic-heading"/g)||[]).length===12);
   assert.ok(!hub.includes('planned articles'));

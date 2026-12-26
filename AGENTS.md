@@ -38,3 +38,7 @@ Before publishing or substantially revising research articles, follow `docs/LIBR
 ## OWNER-APPROVED DOMAIN MIGRATION (2026-12-26)
 
 The canonical origin may change from the GitHub Pages default host to https://letrasdiferentes.co. All 96 locked article paths, article order and 12 category assignments must remain identical. Keep the URL fingerprint pinned to the migrated registry. Follow docs/DOMAIN_MIGRATION.md; never replace genuine HTTP 301 redirects with client-side script.
+
+## OWNER-APPROVED RESEARCH INDEXING TEST (2026-12-26)
+
+Keep all 96 published article URLs accessible and linked, but while `data/research-index-policy.json` specifies `noindex`, require exactly `<meta name="robots" content="noindex,follow">` for those articles and omit them from sitemap.xml. Do not block crawl in robots.txt. Keep the three tool editions, research hub/inspector, About and Privacy indexable and in the sitemap. The 96-URL registry, publication status, canonical URLs, redirects and article content are unchanged. Run the existing link/quality tests and full migration audit; use the policy to distinguish publication from indexing eligibility. Restoration requires owner approval and a consistent change to policy, article meta directives and sitemap entries.

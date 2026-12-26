@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -25,7 +26,7 @@ test("Five deep HTML references have clean canonical, TOC, source attribution, h
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
     const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
-    assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+": robots");
+    assert.ok(html.includes(researchRobotsMeta),slug+": robots");
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+": canonical");
     assert.ok(html.includes('"@type":"TechArticle"'),slug+": TechArticle");
     assert.ok(html.includes('href="/us/library/article.css"'),slug+": shared stylesheet");
@@ -33,7 +34,7 @@ test("Five deep HTML references have clean canonical, TOC, source attribution, h
 
     assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+": official reference links");
     assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+": hub link");
-    assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+": sitemap");
+    assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, slug+": sitemap");
   }
   const published=articles.filter(x=>x.status==="PUBLISHED").length;
   const segmentPublished=registry.categories[4].articles.filter(x=>x.status==="PUBLISHED").length;

@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -33,7 +34,7 @@ test("Batch 10 articles are long-form technical references with unique metadata 
   const h=load("us/"+slug+"/index.html");
   const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
-  assert.ok(h.includes('<meta name="robots" content="index,follow">'),slug+": index");
+  assert.ok(h.includes(researchRobotsMeta),slug+": index");
   assert.ok(h.includes('<link rel="canonical" href="'+canonical+'">'),slug+": self canonical");
   assert.ok(h.includes('"@type":"TechArticle"'),slug+": structured data");
   assert.ok(h.includes('href="/us/library/article.css"'),slug+": CSS");
@@ -42,7 +43,7 @@ test("Batch 10 articles are long-form technical references with unique metadata 
   assert.ok((h.match(/rel="nofollow"/g)||[]).length>=4,slug+": normative sources");
   assert.ok(h.includes('<pre><code>') && h.includes('<table>'),slug+": code and matrix");
   assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+": clickable hub");
-  assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+": sitemap");
+  assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, slug+": sitemap");
   assert.ok(!h.includes("utm_source")&&!h.includes("?ref="),slug+": clean links");
   const heading=h.match(/<h1>([^<]+)<\/h1>/)?.[1];
   assert.ok(heading&&!titles.has(heading),slug+": unique H1");

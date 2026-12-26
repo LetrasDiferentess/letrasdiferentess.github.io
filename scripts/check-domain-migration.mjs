@@ -4,11 +4,19 @@
  */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import { researchIndexable, researchRobotsMeta, corePaths } from './research-index-policy.mjs';
 const OLD = 'https://letrasdiferentess.github.io';
 const NEW = 'https://letrasdiferentes.co';
 const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-assert.equal(urls.length, 102);
+const manifest=JSON.parse(await readFile(new URL('../data/unicode-library-96.lock.json', import.meta.url),'utf8'));
+const articleUrls=manifest.categories.flatMap(category=>category.articles.filter(row=>row.status==='PUBLISHED').map(row=>row.url));
+assert.equal(articleUrls.length,96);
+const articleSet=new Set(articleUrls);
+const urls=[...corePaths.slice(0,4).map(p=>NEW+p),...articleUrls,...corePaths.slice(4).map(p=>NEW+p)];
+const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const expectedSitemap=researchIndexable ? urls : corePaths.map(p=>NEW+p);
+assert.deepEqual(sitemapUrls,expectedSitemap,'local sitemap matches indexing policy');
+assert.equal(urls.length,102);
 assert.equal(new Set(urls).size, urls.length);
 assert(urls.every(url => new URL(url).origin === NEW));
 const opts = () => ({redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'LetrasDiferentes-Migration-QA/1.0'}});
@@ -46,10 +54,17 @@ async function verify(url) {
   try {
     const target=await fetch(url,opts());
     assert.equal(target.status,200,'target must be HTTP 200');
-    assert(!/\bnoindex\b/i.test(target.headers.get('x-robots-tag') ?? ''),'target X-Robots-Tag noindex');
+    const canonical=url.split('?')[0];
+    const intendedNoindex=articleSet.has(canonical) && !researchIndexable;
+    const header=target.headers.get('x-robots-tag') ?? '';
+    assert(!/\bnofollow\b/i.test(header),'target must not have page-level X-Robots-Tag nofollow');
+    if(!intendedNoindex) assert(!/\bnoindex\b/i.test(header),'indexable target X-Robots-Tag noindex');
     const html=await target.text();
-    assert.equal(canonicalFrom(html),url.split('?')[0],'target self-canonical');
-    assert(!/<meta\b(?=[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'])(?=[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b)[^>]*>/i.test(html),'target meta noindex');
+    assert.equal(canonicalFrom(html),canonical,'target self-canonical');
+    const meta=html.match(/<meta\b(?=[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'])[^>]*>/gi) ?? [];
+    assert.equal(meta.length,1,'exactly one page robots meta tag');
+    if(articleSet.has(canonical)) assert.equal(meta[0],researchRobotsMeta,'article robots policy');
+    else assert(!/\b(?:noindex|nofollow)\b/i.test(meta[0]) && /\bindex\b/i.test(meta[0]),'core target must remain indexable');
     targetPass++;
     console.log('PASS TARGET',url);
   } catch(error) { targetFailures++; console.error('FAIL TARGET',url,error.message); }
@@ -57,11 +72,11 @@ async function verify(url) {
 const queue=[...urls,NEW+'/us/?migration_qa=1'];
 await Promise.all(Array.from({length:6},async()=>{while(queue.length)await verify(queue.shift());}));
 const robots=await fetch(NEW+'/robots.txt',opts());
-assert.equal(robots.status,200); assert((await robots.text()).includes('Sitemap: '+NEW+'/sitemap.xml'));
+assert.equal(robots.status,200); assert.equal(await robots.text(),'User-agent: *\nAllow: /\n\nSitemap: '+NEW+'/sitemap.xml\n','public robots must allow all pages');
 const remote=await fetch(NEW+'/sitemap.xml',opts());
 assert.equal(remote.status,200);
 const remoteLocations=[...(await remote.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-assert.deepEqual(remoteLocations,urls, 'published sitemap must match the migrated URL inventory');
-console.log('SUMMARY',JSON.stringify({probes:urls.length+1,permanentPaths,directHttps,httpIntermediates,httpUpgrades,targetPass,redirectFailures,targetFailures,robotsAndSitemap:'PASS'}));
+assert.deepEqual(remoteLocations,expectedSitemap, 'published sitemap must match indexing policy; all 102 canonical redirects remain tested');
+console.log('SUMMARY',JSON.stringify({probes:urls.length+1,permanentPaths,directHttps,httpIntermediates,httpUpgrades,targetPass,redirectFailures,targetFailures,researchArticles:researchIndexable?'index':'noindex',sitemapEntries:remoteLocations.length,robotsAndSitemap:'PASS'}));
 if(redirectFailures||targetFailures) {console.error('Strict migration audit failed');process.exitCode=1;}
-else console.log('PASS: all 102 canonical routes and query-string probe, robots and sitemap');
+else console.log('PASS: all 102 canonical routes and query-string probe, robots and policy-aligned sitemap');

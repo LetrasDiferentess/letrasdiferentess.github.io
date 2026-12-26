@@ -1,3 +1,4 @@
+import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -26,7 +27,7 @@ test("Five deep reference articles have semantic HTML, index signals, sources an
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
     const canonical="https://letrasdiferentes.co/us/"+slug+"/";
 
-    assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+" robots");
+    assert.ok(html.includes(researchRobotsMeta),slug+" robots");
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+" canonical");
     assert.ok(html.includes('"@type":"TechArticle"'),slug+" TechArticle");
     assert.ok(html.includes('href="/us/library/article.css"'),slug+" shared stylesheet");
@@ -34,7 +35,7 @@ test("Five deep reference articles have semantic HTML, index signals, sources an
 
     assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+" attributed external references");
     assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+" linked from library");
-    assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+" sitemap");
+    assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, slug+" sitemap");
   }
   const published=rows.filter(x=>x.status==="PUBLISHED").length;
   assert.ok(hub.includes('id="topic-grid"') && (hub.match(/class="topic-heading"/g)||[]).length===12);
