@@ -17,7 +17,7 @@ for(const size of sizes){
  try{
   const response=await page.goto(target,{waitUntil:'load',timeout:30000});
   assert.equal(response?.status(),200);
-  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.equal(await page.locator('html').getAttribute('lang'),'en-US');
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://letrasdiferentess.github.io/us/library/');
   const cards=page.locator('#topic-grid > section.topic');
@@ -48,8 +48,19 @@ for(const size of sizes){
    const rect=target?.getBoundingClientRect();
    return !!rect && rect.top>=-25 && rect.top<window.innerHeight+20;
   },null,{timeout:7000});
+  await page.locator('[data-sample="accent"]').click();
+  assert.equal(await page.locator('#insp-units').textContent(),'2');
+  assert.equal(await page.locator('#insp-points').textContent(),'2');
+  assert.equal(await page.locator('#insp-bytes').textContent(),'3');
+  assert.equal(await page.locator('#insp-graphemes').textContent(),'1');
+  assert.equal(await page.locator('#insp-nfc').textContent(),'U+00E9');
+  await page.locator('[data-sample="math"]').click();
+  assert.equal(await page.locator('#insp-nfkc').textContent(),'U+0041');
+  await page.locator('[data-sample="emoji"]').click();
+  assert.equal(await page.locator('#insp-graphemes').textContent(),'1');
+  assert.equal(await page.locator('#insp-points').textContent(),'3');
   assert.deepEqual(errors,[]);
-  console.log('PASS LIBRARY '+JSON.stringify({device:size.name,viewport:bounds,areas:12,plannedReferences:96,search:'pass',anchors:'pass',errors:[]}));
+  console.log('PASS LIBRARY '+JSON.stringify({device:size.name,viewport:bounds,areas:12,articles:96,search:'pass',anchors:'pass',errors:[]}));
  }catch(e){failed=true;console.error('FAIL LIBRARY '+size.name+' '+String(e));}
  await context.close();
 }

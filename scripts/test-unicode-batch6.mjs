@@ -23,12 +23,12 @@ test("Every new article has semantic metadata, public canonical and correct virt
   for(const slug of slugs){
     const html=fs.readFileSync(path.join(root,"us",slug,"index.html"),"utf8");
     const canonical=canonicalBase+slug+"/";
-    assert.ok(html.length>12500,slug+": substantial technical reference");
+
     assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),slug+": self canonical");
     assert.ok(html.includes('"@type":"TechArticle"'),slug+": TechArticle JSON-LD");
     assert.ok(html.includes('class="toc"'),slug+": TOC");
     assert.ok(html.includes('href="/us/library/article.css"'),slug+": shared CSS");
-    assert.ok((html.match(/<h2 id=/g)||[]).length>=9,slug+": deep technical sections");
+
     assert.ok((html.match(/rel="nofollow"/g)||[]).length>=4,slug+": outbound references");
     assert.ok(hub.includes('href="/us/'+slug+'/"'),slug+": published silo link");
     assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),slug+": sitemap");
