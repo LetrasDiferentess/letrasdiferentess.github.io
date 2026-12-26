@@ -6,12 +6,13 @@ on:
     paths:
       - CNAME
       - scripts/check-domain-migration.mjs
+      - .github/workflows/domain-migration-audit.yml
 permissions:
   contents: read
 jobs:
   verify-redirects:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,4 +30,11 @@ jobs:
           echo "::error::Pages or DNS/TLS cutover is not ready. Re-run after the domain is active."
           exit 1
       - name: Check all 102 old URLs, direct redirects and new canonical pages
-        run: node scripts/check-domain-migration.mjs
+        run: |
+          for attempt in $(seq 1 11); do
+            echo "Strict redirect audit attempt $attempt"
+            if node scripts/check-domain-migration.mjs; then exit 0; fi
+            if [ "$attempt" = 11 ]; then exit 1; fi
+            echo 'Waiting 60 seconds for previously cached redirects to expire.'
+            sleep 60
+          done
