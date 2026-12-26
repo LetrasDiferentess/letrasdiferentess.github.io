@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const registryFile = path.join(root, 'data/unicode-library-96.lock.json');
-const PINNED_URLS_SHA256 = '59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec';
+const PINNED_URLS_SHA256 = '314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf';
 const EXPECTED_CATEGORY_COUNTS = [8, 8, 8, 10, 8, 10, 9, 9, 6, 7, 5, 8];
 
 export function validateManifest(manifest) {
   assert.equal(manifest.schemaVersion, 1, 'registry schema version');
-  assert.equal(manifest.siteOrigin, 'https://letrasdiferentess.github.io', 'fixed website origin');
+  assert.equal(manifest.siteOrigin, 'https://letrasdiferentes.co', 'fixed website origin');
   assert.equal(manifest.libraryHub, manifest.siteOrigin + '/us/library/', 'fixed library hub');
   assert.equal(manifest.moneyPage, manifest.siteOrigin + '/us/', 'fixed US money page');
   assert.equal(manifest.lockedCount, 96, 'fixed URL count');

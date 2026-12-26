@@ -14,10 +14,10 @@ for(const s of sizes){
   assert.equal(await page.locator('html').getAttribute('lang'),'es-MX');
   assert.equal(await page.locator('h1').count(),1);
   assert.ok((await page.locator('h1').textContent()).includes('Letras Bonitas'));
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://letrasdiferentess.github.io/mx/');
-  assert.equal(await page.locator('link[hreflang="es-MX"]').getAttribute('href'),'https://letrasdiferentess.github.io/mx/');
-  assert.equal(await page.locator('link[hreflang="pt-BR"]').getAttribute('href'),'https://letrasdiferentess.github.io/');
-  assert.equal(await page.locator('link[hreflang="en-US"]').getAttribute('href'),'https://letrasdiferentess.github.io/us/');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://letrasdiferentes.co/mx/');
+  assert.equal(await page.locator('link[hreflang="es-MX"]').getAttribute('href'),'https://letrasdiferentes.co/mx/');
+  assert.equal(await page.locator('link[hreflang="pt-BR"]').getAttribute('href'),'https://letrasdiferentes.co/');
+  assert.equal(await page.locator('link[hreflang="en-US"]').getAttribute('href'),'https://letrasdiferentes.co/us/');
   const state=await page.evaluate(()=>({market:document.documentElement.dataset.fsdMarket,enabled:!!window.FSDMarketFonts,fonts:Array.isArray(window.Fr)?window.Fr.slice(0,9).map(x=>x.name):[]}));
   assert.equal(state.market,'es-bonitas');assert.equal(state.enabled,true);
   assert.equal(await page.locator('.ld-language-nav a').count(),3);

@@ -599,7 +599,7 @@ function getBestRandomNick(){
 });
 
   $('#lf194-btn-copy')?.addEventListener('click', ()=>copyText(selected));
-  $('#lf194-btn-share')?.addEventListener('click', async ()=>{ const shareText=`https://letrasdiferentess.github.io/?nick=${encodeURIComponent(selected)}`; await copyText(shareText); history.unshift({id:Date.now().toString(),nick:selected,type:'Share',time:new Date().toLocaleTimeString('pt-BR')}); history=history.slice(0,170); renderHistory(); });
+  $('#lf194-btn-share')?.addEventListener('click', async ()=>{ const shareText=`https://letrasdiferentes.co/?nick=${encodeURIComponent(selected)}`; await copyText(shareText); history.unshift({id:Date.now().toString(),nick:selected,type:'Share',time:new Date().toLocaleTimeString('pt-BR')}); history=history.slice(0,170); renderHistory(); });
   $('#lf194-btn-clear')?.addEventListener('click', ()=>{ inputVal=''; inputEl.value=''; previewEl.textContent=''; selected=''; updateScores(); renderPipeline(); renderPlatforms(); renderFonts(); });
   $('#lf194-btn-matrix')?.addEventListener('click', ()=>{ matrixVisible=!matrixVisible; matrixWrap.style.display=matrixVisible?'block':'none'; $('#lf194-btn-matrix').textContent=matrixVisible?'Ocultar Matriz':'Ver Matriz de Levenshtein'; if(matrixVisible) renderMatrix(); renderEngineLog(); });
   $('#lf194-btn-cert')?.addEventListener('click', async ()=>{ 

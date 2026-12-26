@@ -1,0 +1,32 @@
+name: Domain migration HTTP 301 audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - CNAME
+      - scripts/check-domain-migration.mjs
+permissions:
+  contents: read
+jobs:
+  verify-redirects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for DNS, TLS and Pages cutover
+        run: |
+          for attempt in $(seq 1 40); do
+            old="$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' https://letrasdiferentess.github.io/ || true)"
+            new="$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' https://letrasdiferentes.co/ || true)"
+            echo "Attempt $attempt: old=$old new=$new"
+            if [ "$old" = 301 ] && [ "$new" = 200 ]; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::Pages or DNS/TLS cutover is not ready. Re-run after the domain is active."
+          exit 1
+      - name: Check all 102 old URLs, direct redirects and new canonical pages
+        run: node scripts/check-domain-migration.mjs

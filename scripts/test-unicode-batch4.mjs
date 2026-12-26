@@ -22,7 +22,7 @@ test("all five research pages are substantial, semantic and linked in the correc
     const file = path.join(root, "us", slug, "index.html");
     assert.ok(fs.existsSync(file), slug);
     const html = fs.readFileSync(file, "utf8");
-    const canonical = "https://letrasdiferentess.github.io/us/" + slug + "/";
+    const canonical = "https://letrasdiferentes.co/us/" + slug + "/";
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), slug + " canonical");
     assert.ok(html.includes('"@type":"TechArticle"'), slug + " TechArticle");
     assert.ok(html.includes('href="/us/library/article.css"'), slug + " shared stylesheet");

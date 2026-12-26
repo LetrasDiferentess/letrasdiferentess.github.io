@@ -4,18 +4,18 @@ Hiệu lực: 25/10/2026. Phạm vi: 96 bài nghiên cứu thuộc 12 nhóm Virt
 
 Nguồn chuẩn duy nhất: data/unicode-library-96.lock.json. Danh sách 96 URL đã khóa, gồm thứ tự, chuyên mục, slug và trạng thái xuất bản. Mã SHA-256 tính trên 96 URL theo thứ tự, mỗi URL một dòng và newline ở cuối:
 
-59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec
+314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf
 
 **Không tự ý đổi slug, tạo bài số 97, thay URL hoặc sửa nhóm.** Mọi thay đổi đối với tập 96 URL cần chủ website đồng ý rõ ràng; không suy đoán URL bằng AI.
 
 ## 1. Liên kết nội bộ
 
-- Khi soạn bài, tra đối chiếu danh mục JSON. Chỉ cho phép liên kết nội bộ đến 96 URL chính xác và đã có trạng thái PUBLISHED, cộng với hai ngoại lệ được xác nhận: https://letrasdiferentess.github.io/us/ (money tool) và https://letrasdiferentess.github.io/us/library/ (trang tổng thư viện).
+- Khi soạn bài, tra đối chiếu danh mục JSON. Chỉ cho phép liên kết nội bộ đến 96 URL chính xác và đã có trạng thái PUBLISHED, cộng với hai ngoại lệ được xác nhận: https://letrasdiferentes.co/us/ (money tool) và https://letrasdiferentes.co/us/library/ (trang tổng thư viện).
 - 12 chuyên mục Virtual Silo tồn tại bằng anchor ngay trên /us/library/ như #unicode-characters, #styled-text. Không tạo URL /us/library/<category>/.
 - Các bài ở trạng thái PLANNED là bản quy hoạch, tuyệt đối không chèn liên kết click được dẫn đến 404. Có thể nhắc chủ đề bằng văn bản thường.
 - Khi xuất bản bài: tạo index.html ở đúng đường dẫn đã khóa, đổi trạng thái sang PUBLISHED, thêm liên kết HTML tại đúng chuyên mục ở trang thư viện và xác minh triển khai.
 - Liên kết nội bộ bình thường không gắn rel=nofollow.
-- **Quy tắc mới từ chủ website (Batch 2, 25/10/2026):** Nếu nội dung bài nghiên cứu có mối liên hệ hữu ích, thực chất với ứng dụng Fancy Text, chủ động chèn một liên kết nội bộ ngữ cảnh, không mang tính quảng cáo, tới chính xác https://letrasdiferentess.github.io/us/. Ví dụ: nghiên cứu Unicode styled text, glyph/normalization, lỗi hiển thị, copy/paste. Không bắt buộc mọi bài có liên kết tool; không nhồi anchor, không tạo URL tool khác, không thêm tracking, không gắn nofollow nội bộ. Nội dung kỹ thuật phải đầy đủ độc lập kể cả khi không nhấp tool.
+- **Quy tắc mới từ chủ website (Batch 2, 25/10/2026):** Nếu nội dung bài nghiên cứu có mối liên hệ hữu ích, thực chất với ứng dụng Fancy Text, chủ động chèn một liên kết nội bộ ngữ cảnh, không mang tính quảng cáo, tới chính xác https://letrasdiferentes.co/us/. Ví dụ: nghiên cứu Unicode styled text, glyph/normalization, lỗi hiển thị, copy/paste. Không bắt buộc mọi bài có liên kết tool; không nhồi anchor, không tạo URL tool khác, không thêm tracking, không gắn nofollow nội bộ. Nội dung kỹ thuật phải đầy đủ độc lập kể cả khi không nhấp tool.
 
 
 ## 2. Không gắn theo dõi GPT và tham số tracking

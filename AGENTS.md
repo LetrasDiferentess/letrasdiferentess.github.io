@@ -34,3 +34,7 @@ Never merge a local tool if any of the two reader-visible menus omits it. Run `n
 ## Editorial and quality review
 
 Before publishing or substantially revising research articles, follow `docs/LIBRARY_EDITORIAL_POLICY.md`. Do not inflate content to meet word, character or heading quotas. Run `node --test scripts/test-library-quality.mjs` in addition to the locked-URL and existing technical tests. Keep example inputs, scope limits and legitimate uncertainty intact; never fabricate authors, test results or verification dates.
+
+## OWNER-APPROVED DOMAIN MIGRATION (2026-12-26)
+
+The canonical origin may change from the GitHub Pages default host to https://letrasdiferentes.co. All 96 locked article paths, article order and 12 category assignments must remain identical. Keep the URL fingerprint pinned to the migrated registry. Follow docs/DOMAIN_MIGRATION.md; never replace genuine HTTP 301 redirects with client-side script.

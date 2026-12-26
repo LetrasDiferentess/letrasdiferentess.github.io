@@ -1,6 +1,6 @@
 # Plano de SEO — Letras Diferentes (Brasil, pt-BR)
 
-Atualizado em 23/10/2026. URL principal: https://letrasdiferentess.github.io/
+Atualizado em 23/10/2026. URL principal: https://letrasdiferentes.co/
 
 ## Intenção principal de busca
 Gerar letras diferentes, fontes de letras e letras bonitas para **copiar e colar**. O usuário deve acessar o gerador sem navegar por artigos ou telas secundárias.
@@ -59,14 +59,14 @@ Não publicar dezenas de páginas parecidas apenas para variar palavras-chave. F
 As execuções são amostras independentes e influenciadas pela máquina do GitHub e pelas condições de rede; não provam impacto exato nem representam a distribuição do público real. Continuar monitorando LCP, INP e CLS com dados de campo.
 
 ### Limitações atuais
-- Não foi confirmado acesso aos dados de Search Console da propriedade nova no conector analítico; há acesso a outras propriedades, mas não a `https://letrasdiferentess.github.io/`.
+- Não foi confirmado acesso aos dados de Search Console da propriedade nova no conector analítico; há acesso a outras propriedades, mas não a `https://letrasdiferentes.co/`.
 - Ainda é preciso validar cópia para a área de transferência, importação de arquivos, ditado por voz e exportação de imagens em Android e iPhone reais. O smoke test atual valida geração e navegação.
 - Nenhuma alegação de indexação, ranqueamento, tráfego ou aumento de CTR sem dados verificados.
 
 ## Checklist de validação e monitoramento (não presumir concluído)
-1. No Google Search Console, adicione uma propriedade de **prefixo de URL** para `https://letrasdiferentess.github.io/`.
+1. No Google Search Console, adicione uma propriedade de **prefixo de URL** para `https://letrasdiferentes.co/`.
 2. Verifique a propriedade por arquivo HTML ou tag de verificação. É preciso confirmar a posse da propriedade; GitHub não dá acesso ao DNS de `github.io`.
-3. Envie `https://letrasdiferentess.github.io/sitemap.xml`.
+3. Envie `https://letrasdiferentes.co/sitemap.xml`.
 4. Inspecione `/` com a ferramenta URL Inspection e solicite indexação se necessário.
 5. Verifique `/sobre/` e `/privacidade/`; não presuma que aparecem no índice só por estarem no sitemap.
 6. Execute testes de Core Web Vitals em **mobile real** e Lighthouse/PageSpeed Insights, principalmente LCP e INP, considerando que a página contém uma aplicação Unicode grande.

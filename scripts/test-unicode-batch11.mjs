@@ -16,7 +16,7 @@ const slugs=[
  "unicode-bidirectional-algorithm","right-to-left-text-web-interfaces",
  "bcp47-language-tags-unicode","ime-composition-events"
 ];
-const lock="59d5a23d48ee7631c0653afe313444fdea2ff45cd6049b38e4076c7e0aa0e5ec";
+const lock="314a2244af7944d4e9f7cccf8a66740b91450501382197315b7041c777202cbf";
 
 test("Locked Batch 11 positions 56-65 are published and all later entries remain planned",()=>{
  assert.equal(rows.length,96);
@@ -33,7 +33,7 @@ test("Every Batch 11 reference has correct canonical, metadata, semantic section
  const titles=new Set();
  for(const slug of slugs){
   const html=read("us/"+slug+"/index.html");
-  const url="https://letrasdiferentess.github.io/us/"+slug+"/";
+  const url="https://letrasdiferentes.co/us/"+slug+"/";
 
   assert.ok(html.includes('<meta name="robots" content="index,follow">'),slug+": robots");
   assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),slug+": self canonical");
