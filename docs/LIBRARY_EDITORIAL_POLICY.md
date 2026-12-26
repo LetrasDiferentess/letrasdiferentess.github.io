@@ -21,7 +21,3 @@ Scope: the 96 locked research articles and the library hub. The canonical regist
 ## Automated gate
 
 Run `node scripts/check-unicode-library-links.mjs` and `node --test scripts/test-*.mjs`. The new library quality suite checks all 102 intended HTML pages, canonical/sitemap coverage, metadata, article fragment targets, technical examples, prohibited editorial boilerplate, locale alternates and inspector fixtures. Browser smoke tests check the reader-facing layout and tool behavior. Passing these checks is not proof of Google indexation or full standards conformance.
-
-## Search indexing policy
-
-Publication and indexing are distinct. Follow `data/research-index-policy.json` and the owner-approved experiment in AGENTS.md. The library hub and tools remain indexable. A published research article may be intentionally noindexed without changing its canonical, content, internal links or publication date. Do not put noindexed articles in the public sitemap.

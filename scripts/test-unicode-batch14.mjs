@@ -1,4 +1,3 @@
-import { researchIndexable, researchRobotsMeta } from './research-index-policy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -32,7 +31,7 @@ test("Final Batch 14 completes precisely all 96 locked canonical URLs",()=>{
  assert.equal(manifest.categories[11].articles.filter(x=>x.status==="PUBLISHED").length,8);
 });
 
-test("All 96 published pages exist with exact canonical, title, H1, hub and policy-aligned sitemap entries",()=>{
+test("All 96 published pages exist with exact canonical, title, H1, hub and sitemap entries",()=>{
  const hub=read("us/library/index.html"),sitemap=read("sitemap.xml");
  const allH1=new Set();
  for(const row of rows){
@@ -40,9 +39,9 @@ test("All 96 published pages exist with exact canonical, title, H1, hub and poli
   assert.ok(fs.existsSync(path.join(root,file)),row.slug+": file exists");
   const html=read(file),canonical=row.url;
   assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),row.slug+": self-canonical");
-  assert.ok(html.includes(researchRobotsMeta),row.slug+": robots policy");
+  assert.ok(html.includes('<meta name="robots" content="index,follow">'),row.slug+": indexable");
   assert.ok(hub.includes('href="/us/'+row.slug+'/"'),row.slug+": linked from library hub");
-  assert.equal(sitemap.includes("<loc>"+canonical+"</loc>"), researchIndexable, row.slug+": sitemap inclusion");
+  assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"),row.slug+": sitemap inclusion");
   assert.ok(html.includes("<h1>")&&html.includes("<title>"),row.slug+": document identity");
   const head=html.match(/<h1>([^<]+)<\/h1>/)?.[1];
   assert.ok(head&&!allH1.has(head),row.slug+": unique H1");
