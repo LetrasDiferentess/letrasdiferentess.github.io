@@ -30,3 +30,7 @@ When adding or removing a money tool language, READ `docs/TOOL_LOCALE_PUBLISH_PO
 - Reciprocal hreflang across all money pages and `sitemap.xml`.
 - CI and live smoke validation that all menu targets exist and appear on mobile and desktop.
 Never merge a local tool if any of the two reader-visible menus omits it. Run `node --test scripts/test-tool-locales.mjs`. Do not modify the locked 96 research articles while doing this.
+
+## Editorial and quality review
+
+Before publishing or substantially revising research articles, follow `docs/LIBRARY_EDITORIAL_POLICY.md`. Do not inflate content to meet word, character or heading quotas. Run `node --test scripts/test-library-quality.mjs` in addition to the locked-URL and existing technical tests. Keep example inputs, scope limits and legitimate uncertainty intact; never fabricate authors, test results or verification dates.

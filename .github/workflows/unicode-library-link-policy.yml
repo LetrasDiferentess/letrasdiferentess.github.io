@@ -5,6 +5,7 @@ on:
     paths:
       - 'data/unicode-library-96.lock.json'
       - 'docs/UNICODE_LIBRARY_LINK_POLICY.md'
+      - 'docs/LIBRARY_EDITORIAL_POLICY.md'
       - 'AGENTS.md'
       - 'scripts/check-unicode-library-links.mjs'
       - 'scripts/test-unicode-library-links.mjs'
@@ -21,12 +22,19 @@ on:
       - 'scripts/test-unicode-batch13.mjs'
       - 'scripts/test-unicode-batch14.mjs'
       - 'scripts/test-unicode-reader-library.mjs'
+      - 'scripts/test-library-quality.mjs'
+      - 'sitemap.xml'
+      - 'index.html'
+      - 'mx/**'
+      - 'sobre/**'
+      - 'privacidade/**'
       - '.github/workflows/unicode-library-link-policy.yml'
       - 'us/**'
   pull_request:
     paths:
       - 'data/unicode-library-96.lock.json'
       - 'docs/UNICODE_LIBRARY_LINK_POLICY.md'
+      - 'docs/LIBRARY_EDITORIAL_POLICY.md'
       - 'AGENTS.md'
       - 'scripts/check-unicode-library-links.mjs'
       - 'scripts/test-unicode-library-links.mjs'
@@ -43,6 +51,12 @@ on:
       - 'scripts/test-unicode-batch13.mjs'
       - 'scripts/test-unicode-batch14.mjs'
       - 'scripts/test-unicode-reader-library.mjs'
+      - 'scripts/test-library-quality.mjs'
+      - 'sitemap.xml'
+      - 'index.html'
+      - 'mx/**'
+      - 'sobre/**'
+      - 'privacidade/**'
       - '.github/workflows/unicode-library-link-policy.yml'
       - 'us/**'
 permissions:
@@ -85,3 +99,6 @@ jobs:
         run: node --test scripts/test-unicode-batch14.mjs
       - name: Verify reader-first library navigation and article category lists
         run: node --test scripts/test-unicode-reader-library.mjs
+
+      - name: Validate content integrity, crawl signals, fragment targets and inspector tests
+        run: node --test scripts/test-library-quality.mjs
