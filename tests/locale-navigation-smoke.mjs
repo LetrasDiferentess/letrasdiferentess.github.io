@@ -31,6 +31,11 @@ for(const device of devices){
       assert.equal(await page.locator('html').getAttribute('lang'),entry.lang);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),entry.canonical);
       assert.equal(await page.locator('h1').count(),1,entry.name+' H1');
+      const logo=page.locator('.ld-brand-intro img');
+      assert.equal(await logo.count(),1,entry.name+' one official logo');
+      assert.equal(await logo.getAttribute('src'),'/assets/letras-diferentes-logo.webp',entry.name+' logo URL');
+      assert.ok(await logo.isVisible(),entry.name+' logo visible');
+      assert.deepEqual(await logo.evaluate(async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight,el.getBoundingClientRect().width,el.getBoundingClientRect().height]}),[1254,1254,64,64],entry.name+' logo decoded and sized');
       const nav=page.locator('.ld-resource-panel');
       assert.equal(await nav.count(),1,entry.name+' navigation section');
       assert.ok(await nav.isVisible(),entry.name+' navigation visible');
@@ -47,9 +52,12 @@ for(const device of devices){
     const response=await page.goto(origin+'/us/library/',{waitUntil:'load',timeout:30000});
     assert.equal(response?.status(),200,'library HTTP');
     const mark=page.locator('.library-brand .brand-symbol');
-    assert.equal((await mark.textContent()).trim(),'U','logo letter U exists');
-    const foreground=await mark.evaluate(el=>getComputedStyle(el).color);
-    assert.equal(foreground,'rgb(255, 255, 255)','logo letter readable against teal');
+    assert.equal(await mark.count(),1,'one official library logo');
+    assert.equal(await mark.getAttribute('src'),'/assets/letras-diferentes-logo.webp','official logo path');
+    assert.ok(await mark.isVisible(),'official library logo visible');
+    const libraryLogo=await mark.evaluate(async el=>{await el.decode();return {w:el.naturalWidth,h:el.naturalHeight,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}});
+    assert.deepEqual([libraryLogo.w,libraryLogo.h],[1254,1254],'official library logo decodes');
+    assert.deepEqual([libraryLogo.width,libraryLogo.height],device.width<=390?[32,32]:[37,37],'official library logo retains responsive square dimensions');
     const indicator=await page.locator('.tool-menu .chevron').evaluate(el=>({borderRight:getComputedStyle(el).borderRightWidth,borderBottom:getComputedStyle(el).borderBottomWidth,content:el.textContent.trim()}));
     assert.equal(indicator.content,'','chevron is CSS-drawn, not a font glyph');
     assert.equal(indicator.borderRight,'2px','chevron visible');
